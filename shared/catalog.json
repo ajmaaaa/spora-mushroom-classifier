@@ -1,0 +1,116 @@
+{
+  "tags": ["Bilah di bawah tudung", "Cincin batang", "Kantong di pangkal", "Tudung putih", "Tudung cokelat", "Tudung bertekstur", "Pori di bawah tudung", "Bentuk kipas", "Bergerombol di kayu", "Fase muda seperti telur"],
+  "pairs": [
+    {
+      "id": "merang-death-cap",
+      "left": {"name": "Jamur merang", "scientific": "Volvariella volvacea", "model": "models/model_3d_presisi_volvariella_volvacea.html"},
+      "right": {"name": "Death cap", "scientific": "Amanita phalloides", "model": "models/model_3d_presisi_amanita_phalloides.html"},
+      "similarity": "Keduanya memiliki kantong di pangkal batang. Fase muda keduanya bisa tampak seperti telur.",
+      "difference": "Death cap biasanya memiliki cincin batang dan bilah putih. Jamur merang tidak bercincin, dan bilahnya menjadi merah muda saat matang. Cincin bisa rusak atau tidak terlihat.",
+      "narration": "Jamur merang dan death cap sama-sama memiliki kantong di pangkal batang. Putar model dan bandingkan bagian bawah tudung serta batangnya. Pada model death cap, ada cincin di batang dan bilahnya putih. Bentuk saja tidak cukup untuk menentukan keamanan jamur liar.",
+      "audio": "audio/merang-death-cap.mp3",
+      "source_url": "https://anbg.gov.au/fungi/deathcap.html",
+      "tags": ["Bilah di bawah tudung", "Kantong di pangkal", "Fase muda seperti telur"]
+    },
+    {
+      "id": "kancing-yellow-stainer",
+      "left": {"name": "Jamur kancing", "scientific": "Agaricus bisporus", "model": "models/model_3d_presisi_agaricus_bisporus.html"},
+      "right": {"name": "Yellow stainer", "scientific": "Agaricus xanthodermus", "model": "models/model_3d_presisi_agaricus_xanthodermus.html"},
+      "similarity": "Keduanya bisa bertudung putih, bercincin, dan memiliki bilah yang menggelap saat matang.",
+      "difference": "Pangkal batang yellow stainer berubah kuning terang saat memar, ciri yang tidak selalu terlihat pada foto jamur utuh.",
+      "narration": "Jamur kancing dan yellow stainer bisa sama-sama bertudung putih. Pada yellow stainer, pangkal batang berubah menjadi kuning terang saat memar. Perubahan warna ini tidak selalu tampak pada foto jamur utuh.",
+      "audio": "audio/kancing-yellow-stainer.mp3",
+      "source_url": "https://www.rbg.vic.gov.au/science/herbarium/yellow-staining-mushroom/",
+      "tags": ["Bilah di bawah tudung", "Cincin batang", "Tudung putih"]
+    },
+    {
+      "id": "tiram-angel-wings",
+      "left": {"name": "Jamur tiram", "scientific": "Pleurotus ostreatus", "model": "models/model_3d_presisi_pleurotus_ostreatus.html"},
+      "right": {"name": "Angel wings", "scientific": "Pleurocybella porrigens", "model": "models/model_3d_presisi_pleurocybella_porrigens.html"},
+      "similarity": "Keduanya bisa menyerupai kipas pucat yang tumbuh di kayu, dengan bilah di bawahnya.",
+      "difference": "Angel wings biasanya berdaging lebih tipis. Bandingkan kedua model dari samping, bukan hanya dari atas.",
+      "narration": "Jamur tiram dan angel wings sama-sama bisa tampak seperti kipas pucat. Putar kedua model ke samping. Angel wings biasanya lebih tipis. Warna putih atau bentuk kipas saja tidak cukup untuk membedakan keduanya.",
+      "audio": "audio/tiram-angel-wings.mp3",
+      "source_url": "https://ask.ifas.ufl.edu/publication/PP384",
+      "tags": ["Bilah di bawah tudung", "Tudung putih", "Bentuk kipas", "Bergerombol di kayu"]
+    },
+    {
+      "id": "morel-false-morel",
+      "left": {"name": "Morel", "scientific": "Morchella esculenta", "model": "models/model_3d_presisi_morchella_esculenta.html"},
+      "right": {"name": "Morel palsu", "scientific": "Gyromitra esculenta", "model": "models/model_3d_presisi_gyromitra_esculenta.html"},
+      "similarity": "Dari jauh, kedua tudung terlihat cokelat dan berlekuk.",
+      "difference": "Morel punya lubang-lubang dengan tepi seperti sarang lebah. Morel palsu memiliki lipatan membulat seperti otak, bukan lekuk dengan tepi teratur.",
+      "narration": "Perhatikan permukaan tudung kedua model. Morel punya cekungan seperti sarang lebah. Morel palsu punya lipatan membulat seperti otak. Bentuk umum keduanya mirip, tetapi teksturnya berbeda.",
+      "audio": "audio/morel-false-morel.mp3",
+      "source_url": "https://explore.beatymuseum.ubc.ca/mushroomsup/G_esculenta.html",
+      "tags": ["Tudung cokelat", "Tudung bertekstur"]
+    },
+    {
+      "id": "porcini-bitter-bolete",
+      "left": {"name": "Porcini", "scientific": "Boletus edulis", "model": "models/model_3d_presisi_boletus_edulis.html"},
+      "right": {"name": "Bitter bolete", "scientific": "Tylopilus felleus", "model": "models/model_3d_presisi_tylopilus_felleus.html"},
+      "similarity": "Keduanya memiliki tudung kecokelatan, batang tebal, dan pori di bawah tudung.",
+      "difference": "Pori bitter bolete cenderung berubah merah muda saat matang. Bandingkan warna pori, bukan warna tudung saja.",
+      "narration": "Porcini dan bitter bolete sama-sama bertudung cokelat dengan batang tebal. Putar model untuk melihat pori di bawah tudung. Pada bitter bolete, pori cenderung berubah merah muda saat matang.",
+      "audio": "audio/porcini-bitter-bolete.mp3",
+      "source_url": "https://boletales.com/genera/tylopilus/t-felleus/",
+      "tags": ["Tudung cokelat", "Pori di bawah tudung"]
+    },
+    {
+      "id": "velvet-foot-galerina",
+      "left": {"name": "Velvet foot (bentuk liar)", "scientific": "Flammulina velutipes", "model": "models/model_3d_presisi_flammulina_velutipes.html"},
+      "right": {"name": "Deadly galerina", "scientific": "Galerina marginata", "model": "models/model_3d_presisi_galerina_marginata.html"},
+      "similarity": "Bentuk liar velvet foot dan galerina sama-sama bisa tumbuh bergerombol di kayu dengan tudung kecokelatan.",
+      "difference": "Velvet foot dewasa sering berbatang gelap seperti beludru di pangkal. Galerina punya bilah yang dapat terlihat cokelat karat, dan cincinnya bisa hilang dengan usia.",
+      "narration": "Bandingkan bentuk liar velvet foot, bukan enoki putih budidaya, dengan galerina. Perhatikan pangkal batang gelap pada velvet foot dan warna bilah pada galerina. Cincin yang tidak terlihat bukan jaminan bahwa jamur itu bukan galerina.",
+      "audio": "audio/velvet-foot-galerina.mp3",
+      "source_url": "https://mdc.mo.gov/discover-nature/field-guide/velvet-foot",
+      "tags": ["Bilah di bawah tudung", "Tudung cokelat", "Bergerombol di kayu"]
+    },
+    {
+      "id": "fly-agaric-panther-cap",
+      "left": {"name": "Fly agaric", "scientific": "Amanita muscaria", "model": "models/model_3d_presisi_amanita_muscaria.html"},
+      "right": {"name": "Panther cap", "scientific": "Amanita pantherina", "model": "models/model_3d_presisi_amanita_pantherina.html"},
+      "similarity": "Keduanya bisa memiliki bercak putih di atas tudung dan cincin di batang.",
+      "difference": "Panther cap lazim bertudung cokelat. Karena warna fly agaric bisa bervariasi, bandingkan juga bentuk pangkal batang, bukan warna saja.",
+      "narration": "Fly agaric dan panther cap bisa memiliki bercak putih di tudung. Panther cap umumnya berwarna cokelat. Jangan hanya melihat warna. Putar model dan perhatikan juga perbedaan bentuk pangkal batang.",
+      "audio": "audio/fly-agaric-panther-cap.mp3",
+      "source_url": "https://www.mykoweb.com/TFWNA/P-26.html",
+      "tags": ["Bilah di bawah tudung", "Cincin batang", "Tudung bertekstur"]
+    },
+    {
+      "id": "shaggy-common-inkcap",
+      "left": {"name": "Shaggy inkcap", "scientific": "Coprinus comatus", "model": "models/model_3d_presisi_coprinus_comatus.html"},
+      "right": {"name": "Common inkcap", "scientific": "Coprinopsis atramentaria", "model": "models/model_3d_presisi_coprinopsis_atramentaria.html"},
+      "similarity": "Kedua tudung muda tampak lonjong dan dapat menghitam ketika matang.",
+      "difference": "Shaggy inkcap memiliki sisik mencolok pada tudung. Permukaan common inkcap relatif lebih halus.",
+      "narration": "Kedua inkcap bisa tampak lonjong ketika muda. Lihat permukaan tudung dari dekat. Shaggy inkcap punya sisik yang lebih mencolok. Common inkcap biasanya tampak lebih halus.",
+      "audio": "audio/shaggy-common-inkcap.mp3",
+      "source_url": "https://www.first-nature.com/fungi/coprinopsis-atramentaria.php",
+      "tags": ["Bilah di bawah tudung", "Tudung bertekstur"]
+    },
+    {
+      "id": "laetiporus-sulphur-white",
+      "left": {"name": "Jamur ayam hutan", "scientific": "Laetiporus sulphureus", "model": "models/model_3d_presisi_laetiporus_sulphureus.html"},
+      "right": {"name": "White-pored chicken of the woods", "scientific": "Laetiporus cincinnatus", "model": "models/model_3d_presisi_laetiporus_cincinnatus.html"},
+      "similarity": "Keduanya tumbuh sebagai lapisan berwarna jingga yang menyerupai kipas.",
+      "difference": "Laetiporus sulphureus bertumpuk seperti rak dan berpori kuning. Laetiporus cincinnatus cenderung berbentuk roset dengan pori putih.",
+      "narration": "Dua jamur ini sama-sama berlapis jingga. Bandingkan susunan rak dengan susunan melingkar seperti roset. Lihat juga sisi bawahnya. Yang satu berpori kuning, yang lain berpori putih.",
+      "audio": "audio/laetiporus-sulphur-white.mp3",
+      "source_url": "https://www.umass.edu/agriculture-food-environment/landscape/fact-sheets/root-butt-rot-caused-by-laetiporus-cincinnatus-l-sulphureus-chicken-of-woods",
+      "tags": ["Bentuk kipas", "Pori di bawah tudung"]
+    },
+    {
+      "id": "sangkar-pengantin",
+      "left": {"name": "Jamur sangkar merah", "scientific": "Clathrus ruber", "model": "models/model_3d_presisi_clathrus_ruber.html"},
+      "right": {"name": "Jamur pengantin", "scientific": "Phallus indusiatus", "model": "models/model_3d_presisi_phallus_indusiatus.html"},
+      "similarity": "Keduanya mirip terutama pada fase muda yang menyerupai telur.",
+      "difference": "Saat dewasa, jamur sangkar merah membentuk kisi merah. Jamur pengantin membentuk batang dan jaring putih yang menggantung.",
+      "narration": "Saat muda, jamur sangkar merah dan jamur pengantin sama-sama berbentuk seperti telur. Lihat fase dewasa. Yang satu membentuk sangkar merah, yang lain punya jaring putih yang menggantung.",
+      "audio": "audio/sangkar-pengantin.mp3",
+      "source_url": "https://www.mushroomexpert.com/clathrus_ruber.html",
+      "source_url_secondary": "https://www.mushroomexpert.com/phallus_indusiatus.html",
+      "tags": ["Fase muda seperti telur"]
+    }
+  ]
+}

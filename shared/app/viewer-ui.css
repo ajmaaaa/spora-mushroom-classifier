@@ -1,0 +1,13 @@
+html, body { background:#101114 !important; }
+body > header, #toggle-panel-btn, #control-panel { display:none !important; }
+body:has(#spora-inspector) > :not(#canvas-container):not(#hotspot-layer):not(#spora-inspector):not(#spora-status):not(#error-box):not(script):not(style) { display:none !important; }
+#spora-inspector, #spora-status { position:fixed; color:#f6f7f9; font:500 14px/1.35 system-ui,sans-serif; }
+#spora-inspector { right:10px; top:10px; z-index:65; text-align:right; }
+#spora-inspector[hidden], #spora-controls-panel[hidden], #spora-status[hidden] { display:none!important; }
+#spora-inspector button { display:inline-flex; gap:7px; align-items:center; min-height:40px; padding:6px 10px; color:#fff; border:1px solid #646b76; border-radius:7px; background:#171a20; cursor:pointer; font:inherit; white-space:nowrap; }
+#spora-inspector button:hover, #spora-inspector button:focus-visible { border-color:#70aafe; }
+#spora-inspector button[aria-pressed=true] { background:#243f6a; border-color:#90baff; }
+#spora-inspector svg { width:19px; height:19px; flex:none; }
+#spora-controls-panel { display:grid; gap:5px; margin-top:6px; padding:7px; background:#101114; border:1px solid #585e68; border-radius:9px; text-align:left; }
+#spora-status { z-index:67; bottom:10px; right:6px; left:6px; width:fit-content; max-width:calc(100% - 12px); margin:auto; background:#151820; border:1px solid #606775; border-radius:7px; padding:7px 10px; text-align:center; }
+@media(max-width:250px){#spora-inspector{top:5px;right:5px}#spora-inspector button{font-size:12px;min-height:33px;padding:5px 6px}#spora-inspector svg{width:16px;height:16px}#spora-controls-panel{padding:4px}}
