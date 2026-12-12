@@ -19,11 +19,13 @@ python -m streamlit run streamlit_app.py
 python -m http.server 8767 --bind 127.0.0.1
 ```
 
-Buka `http://127.0.0.1:8767/preview-android.html`. Android langsung membuka galeri dengan model 3D yang berputar otomatis. Ikon **Katalog** membuka pilihan pasangan dan filter ciri. Ikon **Info** membuka deskripsi dan rujukan spesies. Tombol **Bandingkan** membuka dua spesies berdampingan.
+Buka `http://127.0.0.1:8767/preview-android.html` untuk melihat penampil 3D tanpa kamera. Ikon **Katalog** membuka 31 model: 10 pasangan pembanding dan 11 model tunggal. Ikon **Info** membuka deskripsi dan rujukan spesies. **Bandingkan** hanya tersedia untuk spesies yang memiliki pasangan dan membuka dua model atas-bawah pada layar vertikal.
 
 ### Android
 
-Buka `android/` di Android Studio dengan SDK 37.1. APK debug dapat dibuat dengan `cd android && ./gradlew :app:assembleDebug`. Perangkat memerlukan Android 8.0 atau lebih baru serta WebView dengan dukungan WebGL untuk viewer interaktif.
+Buka `android/` di Android Studio dengan SDK 37.1. Untuk APK debug khusus HP ARM64, jalankan `cd android && ./gradlew :app:assembleDebug -PsporaArm64=true`. Tanpa properti tersebut, Gradle membuat APK untuk semua arsitektur, termasuk emulator x86. Perangkat memerlukan Android 8.0 atau lebih baru serta WebView dengan dukungan WebGL untuk viewer interaktif.
+
+Android langsung membuka kamera belakang. Jepret dan pilih **Cek foto** untuk menjalankan pengenal offline eksperimental yang dilatih pada 18 spesies. Jika dugaan melewati ambang, **Lihat model 3D** membuka spesies itu; jika tidak, Spora menampilkan **Belum bisa dikenali** dan katalog tetap tersedia untuk dipilih manual. Foto tidak disimpan ke galeri. Di layar HP vertikal, dua model pembanding ditampilkan atas-bawah.
 
 ## Eksperimen pembelajaran mesin
 
@@ -36,4 +38,10 @@ python ml/train.py
 
 Data bersumber dari Wagner, Heider, dan Hattab (2021), [Secondary Mushroom, UCI Machine Learning Repository](https://doi.org/10.24432/C5FP5Q), lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Artikel sumber](https://doi.org/10.1038/s41598-021-87602-3) menjelaskan pembuatan data simulasi. Aset 3D berasal dari koleksi proyek; rujukan pembanding dan informasi konsumsi tercantum di `shared/catalog.json` dan `shared/consumption.json`. Pustaka Three.js didistribusikan beserta lisensinya di `shared/vendor/`.
 
-**Batas penggunaan:** model menerima ciri tabular, bukan foto, dan tidak mengidentifikasi spesies. Kelas `p` pada dataset mencakup spesies beracun dan yang kelayakan konsumsinya tidak diketahui. Hasil aplikasi bukan dasar untuk mengonsumsi jamur liar.
+**Batas eksperimen tabular:** Random Forest + BPNN menerima ciri dari tabel dan tidak mengidentifikasi spesies. Kelas `p` pada dataset mencakup spesies beracun dan yang kelayakan konsumsinya tidak diketahui.
+
+## Pengenal foto eksperimental Android
+
+Pengenal foto adalah model terpisah dari eksperimen UCI. Skrip `ml/photo/dataset.py` menyusun sampel foto iNaturalist CC0/CC BY dengan atribusi, `ml/photo/train.py` melatih dan mengekspor model ONNX, dan `ml/photo/report.py` membuat Excel evaluasi. Gunakan `ml/photo/requirements.txt` di lingkungan Python terpisah. Ekstraktor MobileNetV2 berasal dari [ONNX Model Zoo](https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet) (Apache 2.0). Data latih tidak dikemas dalam APK; hanya model dan ambang inferensi.
+
+Baik prediksi tabular maupun dugaan dari foto tidak boleh digunakan untuk menentukan keamanan konsumsi jamur.
