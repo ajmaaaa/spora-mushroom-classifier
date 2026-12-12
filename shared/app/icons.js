@@ -1,6 +1,7 @@
 const glyphs = {
   gallery: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5m-8 4.5L4 7.5m8 4.5V21m-4-11.3 8-4.5"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.5v.1"/>',
+  camera: '<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>',
   compare: '<path d="M11 3v18M3 6h5v12H3zM15 6h6v12h-6z"/>',
   audio: '<path d="M4 10h4l4-4v12l-4-4H4zM15 9c2 1 2 5 0 6m3-8c3 2 3 8 0 10"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',

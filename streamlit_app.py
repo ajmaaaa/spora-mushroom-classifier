@@ -105,9 +105,22 @@ def classification(model, metrics):
 
 
 def gallery(catalog, consumption):
-    hero('Galeri 3D', 'Bandingkan bentuk dan ciri dua jamur.')
+    hero('Galeri 3D', 'Lihat model jamur tunggal atau bandingkan dua spesies dalam katalog.')
+    mode = st.segmented_control('Tampilan galeri', ['Pasangan pembanding', 'Model tunggal'], default='Pasangan pembanding')
     with st.expander('Saring berdasarkan ciri'):
-        tags = set(st.multiselect('Ciri yang sama',catalog['tags'], placeholder='Pilih satu atau beberapa ciri'))
+        tags = set(st.multiselect('Ciri',catalog['tags'], placeholder='Pilih satu atau beberapa ciri'))
+    if mode == 'Model tunggal':
+        singles = {item['scientific']: item for item in catalog['singles'] if tags.issubset(item['tags'])}
+        if not singles:
+            st.warning('Tidak ada model tunggal dengan semua ciri yang dipilih.')
+            return
+        key = st.selectbox('Pilih spesies', list(singles), format_func=lambda k: f"{singles[k]['name']} ({k})", key='single_species')
+        item = singles[key]
+        st.iframe(viewer(item['model']), height=500, alt=f"Model 3D {item['name']}")
+        st.write(item['description'])
+        st.link_button('Buka rujukan spesies', item['source_url'])
+        st.caption('Ilustrasi tidak menentukan keamanan konsumsi.')
+        return
     matches = {p['id']:p for p in catalog['pairs'] if tags.issubset(p['tags'])}
     if not matches:
         st.warning('Belum ada pasangan katalog untuk semua ciri tersebut. Hapus satu ciri untuk memperluas pencarian.')
@@ -172,7 +185,7 @@ def evaluation(model, m):
         st.subheader('Tiga konfigurasi pada data validasi')
         st.altair_chart(score_bars(m['configurations']),width='stretch')
         st.dataframe([{'Model':c['name'],'Neuron': ' → '.join(map(str,c['hidden'])),'Epoch':c['epochs'],'Macro-F1':percentage(c['validation']['macro_f1']),'Recall p':percentage(c['validation']['recall_p'])} for c in m['configurations']],hide_index=True,width='stretch')
-        st.caption('Konfigurasi dipilih berdasarkan macro-F1 validasi. Satu model dipakai pada kedua aplikasi.')
+        st.caption('Konfigurasi dipilih berdasarkan macro-F1 validasi. Satu model dipakai untuk klasifikasi ciri di Streamlit.')
         loss=pd.DataFrame([{'Model':c['name'],'Epoch':i,'Loss':v} for c in m['configurations'] for i,v in enumerate(c['loss'],1)])
         st.subheader('Kurva loss pelatihan')
         st.altair_chart(alt.Chart(loss).mark_line().encode(x='Epoch:Q',y='Loss:Q',color='Model:N',tooltip=['Model','Epoch','Loss']).properties(height=230),width='stretch')
@@ -212,7 +225,7 @@ def main():
         st.caption('Laboratorium jamur')
         menu = st.radio('Menu',['Klasifikasi','Galeri 3D','Evaluasi'],label_visibility='collapsed')
         st.divider()
-        st.caption(f"{len(catalog['pairs'])} pasangan, {len(model['features'])} ciri masukan")
+        st.caption(f"{2 * len(catalog['pairs']) + len(catalog['singles'])} model 3D, {len(model['features'])} ciri masukan")
     if menu == 'Klasifikasi': classification(model,metrics)
     elif menu == 'Galeri 3D': gallery(catalog,consumption)
     else: evaluation(model,metrics)

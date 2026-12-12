@@ -112,5 +112,18 @@
       "source_url_secondary": "https://www.mushroomexpert.com/phallus_indusiatus.html",
       "tags": ["Fase muda seperti telur"]
     }
+  ],
+  "singles": [
+    {"name": "Jamur kuping", "scientific": "Auricularia auricula-judae", "model": "models/model_3d_presisi_auricularia_auricula_judae.html", "description": "Pada model ini, amati tubuh buah berbentuk lipatan seperti telinga.", "source_url": "https://www.inaturalist.org/taxa/50813", "tags": ["Bergerombol di kayu"]},
+    {"name": "Terompet hitam", "scientific": "Craterellus cornucopioides", "model": "models/model_3d_presisi_craterellus_cornucopioides.html", "description": "Putar model untuk melihat tubuh buah gelap berbentuk corong dengan tepi bergelombang.", "source_url": "https://www.inaturalist.org/taxa/48607", "tags": []},
+    {"name": "Lingzhi", "scientific": "Ganoderma lucidum", "model": "models/model_3d_presisi_ganoderma_lucidum.html", "description": "Bandingkan permukaan tudung yang mengilap dengan sisi bawahnya yang berpori.", "source_url": "https://www.inaturalist.org/taxa/125932", "tags": ["Pori di bawah tudung", "Bentuk kipas"]},
+    {"name": "Bintang bumi berkerah", "scientific": "Geastrum triplex", "model": "models/model_3d_presisi_geastrum_triplex.html", "description": "Amati lapisan luar yang membuka seperti bintang dan kantong spora di tengah.", "source_url": "https://www.inaturalist.org/taxa/63076", "tags": []},
+    {"name": "Maitake", "scientific": "Grifola frondosa", "model": "models/model_3d_presisi_grifola_frondosa.html", "description": "Perhatikan tudung berbentuk kipas yang bertumpuk membentuk rumpun.", "source_url": "https://www.inaturalist.org/taxa/53714", "tags": ["Pori di bawah tudung", "Bentuk kipas"]},
+    {"name": "Surai singa", "scientific": "Hericium erinaceus", "model": "models/model_3d_presisi_hericium_erinaceus.html", "description": "Putar model untuk melihat duri halus yang menggantung dari tubuh buah.", "source_url": "https://www.inaturalist.org/taxa/49158", "tags": []},
+    {"name": "Jamur susu indigo", "scientific": "Lactarius indigo", "model": "models/model_3d_presisi_lactarius_indigo.html", "description": "Amati warna indigo pada tudung dan bilah di sisi bawahnya.", "source_url": "https://www.inaturalist.org/taxa/120951", "tags": ["Bilah di bawah tudung"]},
+    {"name": "Shiitake", "scientific": "Lentinula edodes", "model": "models/model_3d_presisi_lentinula_edodes.html", "description": "Amati permukaan tudung cokelat serta bilah di bawahnya.", "source_url": "https://www.inaturalist.org/taxa/123351", "tags": ["Bilah di bawah tudung", "Tudung cokelat", "Tudung bertekstur", "Bergerombol di kayu"]},
+    {"name": "Nameko", "scientific": "Pholiota microspora", "model": "models/model_3d_presisi_pholiota_microspora_jamur_nameko.html", "description": "Pada model ini, perhatikan rumpun bertudung kuning kecokelatan dan permukaannya yang mengilap.", "source_url": "https://www.inaturalist.org/taxa/450970", "tags": ["Bilah di bawah tudung", "Bergerombol di kayu"]},
+    {"name": "Jamur salju", "scientific": "Tremella fuciformis", "model": "models/model_3d_presisi_tremella_fuciformis.html", "description": "Amati tubuh buah pucat yang berlipat-lipat dan tampak seperti gel.", "source_url": "https://www.inaturalist.org/taxa/143384", "tags": []},
+    {"name": "Truffle hitam Périgord", "scientific": "Tuber melanosporum", "model": "models/model_3d_presisi_tuber_melanosporum.html", "description": "Perhatikan tubuh buah bulat tidak beraturan dan permukaan gelap bertekstur.", "source_url": "https://www.inaturalist.org/taxa/120281", "tags": []}
   ]
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gyromitra esculenta — Model Botani 3D Presisi (False Morel / Jamur Otak · Sangat Beracun)</title>
+  <title>Gyromitra esculenta | Spora 3D</title>
 
   <!-- Vanilla CSS mandiri untuk antarmuka modern & responsif (tanpa CDN) -->
   <style data-spora-vanilla-css>
@@ -180,7 +180,11 @@ body:has(#spora-inspector) > :not(#canvas-container):not(#hotspot-layer):not(#sp
 <script>
 if (new URLSearchParams(location.search).has('compact')) document.documentElement.setAttribute('data-spora-compact', '');
 (() => {
-  let wakeUntil = 0, lastRender = 0, spin;
+  const compact = document.documentElement.hasAttribute('data-spora-compact');
+  const frameInterval = compact ? 1000 / 30 : 0;
+  let wakeUntil = 0, nextFrame = 0, spin;
+  window.sporaPixelRatio = (width, height) =>
+    Math.min(window.devicePixelRatio || 1, 1.75, Math.max(1, Math.sqrt(640000 / Math.max(1, width * height))));
   const wake = () => { wakeUntil = performance.now() + 1250; };
   for (const event of ['pointerdown','pointerup','pointercancel','wheel','click','resize']) {
     window.addEventListener(event, wake, {passive:true});
@@ -191,8 +195,8 @@ if (new URLSearchParams(location.search).has('compact')) document.documentElemen
   window.sporaShouldRender = () => {
     spin ??= document.querySelector('#btn-autorotate');
     const now = performance.now();
-    if (now - lastRender < 42 || (now > wakeUntil && spin.getAttribute('aria-pressed') !== 'true')) return false;
-    lastRender = now;
+    if (now + 1 < nextFrame || (now > wakeUntil && spin.getAttribute('aria-pressed') !== 'true')) return false;
+    nextFrame = now > nextFrame + frameInterval ? now + frameInterval : nextFrame + frameInterval;
     return true;
   };
 })();
@@ -200,6 +204,7 @@ if (new URLSearchParams(location.search).has('compact')) document.documentElemen
 <script type="module">const glyphs = {
   gallery: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5m-8 4.5L4 7.5m8 4.5V21m-4-11.3 8-4.5"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.5v.1"/>',
+  camera: '<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>',
   compare: '<path d="M11 3v18M3 6h5v12H3zM15 6h6v12h-6z"/>',
   audio: '<path d="M4 10h4l4-4v12l-4-4H4zM15 9c2 1 2 5 0 6m3-8c3 2 3 8 0 10"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
@@ -238,15 +243,32 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !panel.hidden) { setPanel(false); launcher.focus(); }
 });
 const compact = document.documentElement.hasAttribute('data-spora-compact');
+let comparing = new URLSearchParams(location.search).has('compare');
+let rotateBeforeCompare = compact;
 const reset = document.querySelector('[data-preset="hero"]') || document.querySelector('[data-preset]');
 const source = {rotate:document.querySelector('#btn-autorotate'),labels:document.querySelector('#btn-hotspots')};
 const originalError = document.querySelector('#error-box');
+const rotateControl = shell.querySelector('[data-control=rotate]');
+const isRotating = () => source.rotate.getAttribute('aria-pressed') === 'true';
+
+function setRotation(enabled) {
+  if (isRotating() !== enabled) source.rotate.click();
+  rotateControl.setAttribute('aria-pressed', String(enabled));
+}
+
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'spora-compare' || typeof event.data.comparing !== 'boolean') return;
+  if (comparing === event.data.comparing) return;
+  if (comparing === false && stage.dataset.rendered === 'true') rotateBeforeCompare = isRotating();
+  comparing = event.data.comparing;
+  if (stage.dataset.rendered === 'true' && !shell.hidden) setRotation(!comparing && rotateBeforeCompare);
+});
 
 function ready() {
   status.hidden = true;
   shell.hidden = false;
   shell.querySelector('[data-control=reset]').onclick = () => reset.click();
-  if ((source.rotate.getAttribute('aria-pressed') === 'true') !== compact) source.rotate.click();
+  setRotation(!comparing && rotateBeforeCompare);
   if (compact && source.labels.getAttribute('aria-pressed') === 'true') source.labels.click();
   for (const [key,target] of Object.entries(source)) {
     const control = shell.querySelector(`[data-control=${key}]`);
@@ -261,8 +283,9 @@ if (stage.dataset.rendered === 'true') ready();
 else document.addEventListener('spora:rendered',ready,{once:true});
 
 function showError() {
-  if (stage.dataset.rendered === 'true' || originalError?.classList.contains('hidden')) return;
+  if (stage.dataset.rendered === 'true' || !originalError || originalError.classList.contains('hidden')) return;
   status.textContent = 'Model 3D tidak dapat dimuat pada perangkat ini.';
+  if (parent !== window) parent.postMessage('spora-preview-unavailable', '*');
 }
 if (originalError) new MutationObserver(showError).observe(originalError,{attributes:true,attributeFilter:['class']});
 showError();
@@ -2378,7 +2401,7 @@ showError();
         });
         mossMat.name = 'Mat_Lumut_Hutan_Pinus';
         const mossCount = 145;
-        const mossInst = new THREE.InstancedMesh(mossGeo, mossMat, mossCount);
+        const mossInst = new THREE.InstancedMesh(mossGeo, mossMat, mossCount); if (document.documentElement.hasAttribute('data-spora-compact')) mossInst.count = Math.ceil(mossInst.count / 2);
         for (let i = 0; i < mossCount; i++) {
           const r = 0.68 + Math.sqrt(rng()) * 1.92;
           const a = rng() * Math.PI * 2;
@@ -2543,7 +2566,7 @@ showError();
         const chipMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94 });
         chipMat.name = 'Mat_Serpih_Kulit_Pinus';
         const chipCnt = 24;
-        const chips = new THREE.InstancedMesh(chipGeo, chipMat, chipCnt);
+        const chips = new THREE.InstancedMesh(chipGeo, chipMat, chipCnt); if (document.documentElement.hasAttribute('data-spora-compact')) chips.count = Math.ceil(chips.count / 2);
         for (let i = 0; i < chipCnt; i++) {
           let x = 0, z = 0, ok = false;
           for (let tr = 0; tr < 12; tr++) {
@@ -2587,7 +2610,7 @@ showError();
         const clodMat = new THREE.MeshStandardMaterial({ color: 0xe6d4bc, roughness: 0.96, metalness: 0.0 });
         clodMat.name = 'Mat_Gumpalan_Tanah_Pasir';
         const clodCnt = 34;
-        const clods = new THREE.InstancedMesh(clodGeo, clodMat, clodCnt);
+        const clods = new THREE.InstancedMesh(clodGeo, clodMat, clodCnt); if (document.documentElement.hasAttribute('data-spora-compact')) clods.count = Math.ceil(clods.count / 2);
         for (let i = 0; i < clodCnt; i++) {
           let x = 0, z = 0, ok = false;
           for (let tr = 0; tr < 12; tr++) {
@@ -2630,7 +2653,7 @@ showError();
         const pebMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.84, metalness: 0.04 });
         pebMat.name = 'Mat_Kerikil_Kuarsa';
         const pebCnt = 24;
-        const pebbles = new THREE.InstancedMesh(pebGeo, pebMat, pebCnt);
+        const pebbles = new THREE.InstancedMesh(pebGeo, pebMat, pebCnt); if (document.documentElement.hasAttribute('data-spora-compact')) pebbles.count = Math.ceil(pebbles.count / 2);
         for (let i = 0; i < pebCnt; i++) {
           let x = 0, z = 0, ok = false;
           for (let tr = 0; tr < 14; tr++) {
@@ -2674,7 +2697,7 @@ showError();
         const bMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, side: THREE.DoubleSide });
         bMat.name = 'Mat_Rumput_Hutan_Pinus';
         const tuftCnt = 10, perTuft = 5;
-        const blades = new THREE.InstancedMesh(bGeo, bMat, tuftCnt * perTuft);
+        const blades = new THREE.InstancedMesh(bGeo, bMat, tuftCnt * perTuft); if (document.documentElement.hasAttribute('data-spora-compact')) blades.count = Math.ceil(blades.count / 2);
         let bIdx = 0;
         for (let t = 0; t < tuftCnt; t++) {
           let tx = 0, tz = 0, ok = false;
@@ -2827,7 +2850,7 @@ showError();
         let renderer;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: !document.documentElement.hasAttribute('data-spora-compact'),
+            antialias: true,
             alpha: false,
             powerPreference: 'high-performance'
           });
@@ -2836,7 +2859,7 @@ showError();
           return;
         }
 
-        renderer.setPixelRatio(document.documentElement.hasAttribute('data-spora-compact') ? 1 : Math.min(window.devicePixelRatio || 1, 1.35));
+        renderer.setPixelRatio(document.documentElement.hasAttribute('data-spora-compact') ? window.sporaPixelRatio(container.clientWidth, container.clientHeight) : Math.min(window.devicePixelRatio || 1, 1.35));
         renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -3468,6 +3491,7 @@ showError();
         let _shadowWarmup = 2;
         function animate() {
           requestAnimationFrame(animate);
+          if (document.hidden || (container.dataset.rendered && !window.sporaShouldRender())) return;
           if (document.hidden) return;
           if (_shadowWarmup > 0) { _shadowWarmup--; renderer.shadowMap.needsUpdate = true; }
           const dt = Math.min(clock.getDelta(), 0.05);
@@ -3523,13 +3547,11 @@ showError();
             pAttr.needsUpdate = true;
           }
 
-          if (!container.dataset.rendered || window.sporaShouldRender()) {
-            renderer.render(scene, camera);
-            if (!container.dataset.rendered) {
-              container.dataset.rendered = 'true';
-              document.dispatchEvent(new Event('spora:rendered'));
-               if (parent !== window) parent.postMessage('spora-preview-visible', '*');
-            }
+          renderer.render(scene, camera);
+          if (!container.dataset.rendered) {
+            container.dataset.rendered = 'true';
+            document.dispatchEvent(new Event('spora:rendered'));
+            if (parent !== window) parent.postMessage('spora-preview-visible', '*');
           }
           updateHotspots();
         }

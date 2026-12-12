@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pleurotus ostreatus — Model Botani 3D Presisi (Jamur Tiram / Tidak Beracun)</title>
+  <title>Pleurotus ostreatus | Spora 3D</title>
 
   <!-- Tailwind CSS untuk antarmuka modern & responsif -->
   <style data-spora-vanilla-css>
@@ -177,7 +177,11 @@ body:has(#spora-inspector) > :not(#canvas-container):not(#hotspot-layer):not(#sp
 <script>
 if (new URLSearchParams(location.search).has('compact')) document.documentElement.setAttribute('data-spora-compact', '');
 (() => {
-  let wakeUntil = 0, lastRender = 0, spin;
+  const compact = document.documentElement.hasAttribute('data-spora-compact');
+  const frameInterval = compact ? 1000 / 30 : 0;
+  let wakeUntil = 0, nextFrame = 0, spin;
+  window.sporaPixelRatio = (width, height) =>
+    Math.min(window.devicePixelRatio || 1, 1.75, Math.max(1, Math.sqrt(640000 / Math.max(1, width * height))));
   const wake = () => { wakeUntil = performance.now() + 1250; };
   for (const event of ['pointerdown','pointerup','pointercancel','wheel','click','resize']) {
     window.addEventListener(event, wake, {passive:true});
@@ -188,8 +192,8 @@ if (new URLSearchParams(location.search).has('compact')) document.documentElemen
   window.sporaShouldRender = () => {
     spin ??= document.querySelector('#btn-autorotate');
     const now = performance.now();
-    if (now - lastRender < 42 || (now > wakeUntil && spin.getAttribute('aria-pressed') !== 'true')) return false;
-    lastRender = now;
+    if (now + 1 < nextFrame || (now > wakeUntil && spin.getAttribute('aria-pressed') !== 'true')) return false;
+    nextFrame = now > nextFrame + frameInterval ? now + frameInterval : nextFrame + frameInterval;
     return true;
   };
 })();
@@ -197,6 +201,7 @@ if (new URLSearchParams(location.search).has('compact')) document.documentElemen
 <script type="module">const glyphs = {
   gallery: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5m-8 4.5L4 7.5m8 4.5V21m-4-11.3 8-4.5"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.5v.1"/>',
+  camera: '<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>',
   compare: '<path d="M11 3v18M3 6h5v12H3zM15 6h6v12h-6z"/>',
   audio: '<path d="M4 10h4l4-4v12l-4-4H4zM15 9c2 1 2 5 0 6m3-8c3 2 3 8 0 10"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
@@ -235,15 +240,32 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !panel.hidden) { setPanel(false); launcher.focus(); }
 });
 const compact = document.documentElement.hasAttribute('data-spora-compact');
+let comparing = new URLSearchParams(location.search).has('compare');
+let rotateBeforeCompare = compact;
 const reset = document.querySelector('[data-preset="hero"]') || document.querySelector('[data-preset]');
 const source = {rotate:document.querySelector('#btn-autorotate'),labels:document.querySelector('#btn-hotspots')};
 const originalError = document.querySelector('#error-box');
+const rotateControl = shell.querySelector('[data-control=rotate]');
+const isRotating = () => source.rotate.getAttribute('aria-pressed') === 'true';
+
+function setRotation(enabled) {
+  if (isRotating() !== enabled) source.rotate.click();
+  rotateControl.setAttribute('aria-pressed', String(enabled));
+}
+
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'spora-compare' || typeof event.data.comparing !== 'boolean') return;
+  if (comparing === event.data.comparing) return;
+  if (comparing === false && stage.dataset.rendered === 'true') rotateBeforeCompare = isRotating();
+  comparing = event.data.comparing;
+  if (stage.dataset.rendered === 'true' && !shell.hidden) setRotation(!comparing && rotateBeforeCompare);
+});
 
 function ready() {
   status.hidden = true;
   shell.hidden = false;
   shell.querySelector('[data-control=reset]').onclick = () => reset.click();
-  if ((source.rotate.getAttribute('aria-pressed') === 'true') !== compact) source.rotate.click();
+  setRotation(!comparing && rotateBeforeCompare);
   if (compact && source.labels.getAttribute('aria-pressed') === 'true') source.labels.click();
   for (const [key,target] of Object.entries(source)) {
     const control = shell.querySelector(`[data-control=${key}]`);
@@ -258,8 +280,9 @@ if (stage.dataset.rendered === 'true') ready();
 else document.addEventListener('spora:rendered',ready,{once:true});
 
 function showError() {
-  if (stage.dataset.rendered === 'true' || originalError?.classList.contains('hidden')) return;
+  if (stage.dataset.rendered === 'true' || !originalError || originalError.classList.contains('hidden')) return;
   status.textContent = 'Model 3D tidak dapat dimuat pada perangkat ini.';
+  if (parent !== window) parent.postMessage('spora-preview-unavailable', '*');
 }
 if (originalError) new MutationObserver(showError).observe(originalError,{attributes:true,attributeFilter:['class']});
 showError();
@@ -2033,7 +2056,7 @@ showError();
         clodGeo.computeVertexNormals();
         const clodMat = new THREE.MeshStandardMaterial({ color: cfg.isLimestone ? 0xf2ebe0 : 0xdccbb6, roughness: 0.96, metalness: 0.0 });
         const clodCount = 38;
-        const clods = new THREE.InstancedMesh(clodGeo, clodMat, clodCount);
+        const clods = new THREE.InstancedMesh(clodGeo, clodMat, clodCount); if (document.documentElement.hasAttribute('data-spora-compact')) clods.count = Math.ceil(clods.count / 2);
         for (let i = 0; i < clodCount; i++) {
           let x = 0, z = 0, ok = false;
           for (let t = 0; t < 14; t++) {
@@ -2071,7 +2094,7 @@ showError();
         pebGeo.computeVertexNormals();
         const pebMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: cfg.isDamp ? 0.66 : 0.84, metalness: 0.04 });
         const pebCount = 22;
-        const pebbles = new THREE.InstancedMesh(pebGeo, pebMat, pebCount);
+        const pebbles = new THREE.InstancedMesh(pebGeo, pebMat, pebCount); if (document.documentElement.hasAttribute('data-spora-compact')) pebbles.count = Math.ceil(pebbles.count / 2);
         for (let i = 0; i < pebCount; i++) {
           let x = 0, z = 0, ok = false;
           for (let t = 0; t < 14; t++) {
@@ -2109,7 +2132,7 @@ showError();
           const twigGeo = new THREE.TubeGeometry(twigCurve, 6, 0.018, 5, false);
           const twigMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.93 });
           const twigCount = 12;
-          const twigs = new THREE.InstancedMesh(twigGeo, twigMat, twigCount);
+          const twigs = new THREE.InstancedMesh(twigGeo, twigMat, twigCount); if (document.documentElement.hasAttribute('data-spora-compact')) twigs.count = Math.ceil(twigs.count / 2);
           for (let i = 0; i < twigCount; i++) {
             let cx = 0, cz = 0, ok = false;
             const yaw = dRng() * Math.PI * 2, scLen = 0.72 + dRng() * 1.15;
@@ -2143,7 +2166,7 @@ showError();
           const chipGeo = new THREE.BoxGeometry(0.11, 0.016, 0.055);
           const chipMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94 });
           const chipCount = 18;
-          const chips = new THREE.InstancedMesh(chipGeo, chipMat, chipCount);
+          const chips = new THREE.InstancedMesh(chipGeo, chipMat, chipCount); if (document.documentElement.hasAttribute('data-spora-compact')) chips.count = Math.ceil(chips.count / 2);
           for (let i = 0; i < chipCount; i++) {
             let x = 0, z = 0, ok = false;
             for (let t = 0; t < 12; t++) {
@@ -2186,7 +2209,7 @@ showError();
           side: THREE.DoubleSide
         });
         const extraCnt = Math.max(18, Math.round((cfg.extraLeafCount || 34) * 0.68));
-        const eLeaves = new THREE.InstancedMesh(eLeafGeo, eLeafMat, extraCnt);
+        const eLeaves = new THREE.InstancedMesh(eLeafGeo, eLeafMat, extraCnt); if (document.documentElement.hasAttribute('data-spora-compact')) eLeaves.count = Math.ceil(eLeaves.count / 2);
         for (let i = 0; i < extraCnt; i++) {
           let x = 0, z = 0, ok = false;
           for (let t = 0; t < 14; t++) {
@@ -2233,7 +2256,7 @@ showError();
           bGeo.computeVertexNormals();
           const bMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.82, side: THREE.DoubleSide });
           const tuftCnt = Math.min(cfg.tuftCount || 10, 10), perTuft = 5;
-          const blades = new THREE.InstancedMesh(bGeo, bMat, tuftCnt * perTuft);
+          const blades = new THREE.InstancedMesh(bGeo, bMat, tuftCnt * perTuft); if (document.documentElement.hasAttribute('data-spora-compact')) blades.count = Math.ceil(blades.count / 2);
           let bIdx = 0;
           for (let t = 0; t < tuftCnt; t++) {
             let tx = 0, tz = 0, ok = false;
@@ -2352,7 +2375,7 @@ showError();
           roughness: 0.96
         });
         const mossCount = 195;
-        const mossInst = new THREE.InstancedMesh(mossGeo, mossMat, mossCount);
+        const mossInst = new THREE.InstancedMesh(mossGeo, mossMat, mossCount); if (document.documentElement.hasAttribute('data-spora-compact')) mossInst.count = Math.ceil(mossInst.count / 2);
         const dummy = new THREE.Object3D();
         const col = new THREE.Color();
 
@@ -2417,7 +2440,7 @@ showError();
           side: THREE.DoubleSide
         });
         const leafCount = 38;
-        const leaves = new THREE.InstancedMesh(leafGeo, leafMat, leafCount);
+        const leaves = new THREE.InstancedMesh(leafGeo, leafMat, leafCount); if (document.documentElement.hasAttribute('data-spora-compact')) leaves.count = Math.ceil(leaves.count / 2);
         for (let i = 0; i < leafCount; i++) {
           const r = 0.68 + rng() * 2.25;
           const a = rng() * Math.PI * 2;
@@ -2572,7 +2595,7 @@ showError();
         let renderer;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: !document.documentElement.hasAttribute('data-spora-compact'),
+            antialias: true,
             alpha: false,
             powerPreference: 'high-performance'
           });
@@ -2581,7 +2604,7 @@ showError();
           return;
         }
 
-        renderer.setPixelRatio(document.documentElement.hasAttribute('data-spora-compact') ? 1 : Math.min(window.devicePixelRatio || 1, 1.35));
+        renderer.setPixelRatio(document.documentElement.hasAttribute('data-spora-compact') ? window.sporaPixelRatio(container.clientWidth, container.clientHeight) : Math.min(window.devicePixelRatio || 1, 1.35));
         renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -3154,6 +3177,7 @@ showError();
         let _shadowWarmup = 2;
         function animate() {
           requestAnimationFrame(animate);
+          if (document.hidden || (container.dataset.rendered && !window.sporaShouldRender())) return;
           if (document.hidden) return;
           if (_shadowWarmup > 0) { _shadowWarmup--; renderer.shadowMap.needsUpdate = true; }
           const dt = Math.min(clock.getDelta(), 0.05);
@@ -3197,13 +3221,11 @@ showError();
             pAttr.needsUpdate = true;
           }
 
-          if (!container.dataset.rendered || window.sporaShouldRender()) {
-            renderer.render(scene, camera);
-            if (!container.dataset.rendered) {
-              container.dataset.rendered = 'true';
-              document.dispatchEvent(new Event('spora:rendered'));
-               if (parent !== window) parent.postMessage('spora-preview-visible', '*');
-            }
+          renderer.render(scene, camera);
+          if (!container.dataset.rendered) {
+            container.dataset.rendered = 'true';
+            document.dispatchEvent(new Event('spora:rendered'));
+            if (parent !== window) parent.postMessage('spora-preview-visible', '*');
           }
           updateHotspots();
         }

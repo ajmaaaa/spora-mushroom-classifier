@@ -24,15 +24,32 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !panel.hidden) { setPanel(false); launcher.focus(); }
 });
 const compact = document.documentElement.hasAttribute('data-spora-compact');
+let comparing = new URLSearchParams(location.search).has('compare');
+let rotateBeforeCompare = compact;
 const reset = document.querySelector('[data-preset="hero"]') || document.querySelector('[data-preset]');
 const source = {rotate:document.querySelector('#btn-autorotate'),labels:document.querySelector('#btn-hotspots')};
 const originalError = document.querySelector('#error-box');
+const rotateControl = shell.querySelector('[data-control=rotate]');
+const isRotating = () => source.rotate.getAttribute('aria-pressed') === 'true';
+
+function setRotation(enabled) {
+  if (isRotating() !== enabled) source.rotate.click();
+  rotateControl.setAttribute('aria-pressed', String(enabled));
+}
+
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'spora-compare' || typeof event.data.comparing !== 'boolean') return;
+  if (comparing === event.data.comparing) return;
+  if (comparing === false && stage.dataset.rendered === 'true') rotateBeforeCompare = isRotating();
+  comparing = event.data.comparing;
+  if (stage.dataset.rendered === 'true' && !shell.hidden) setRotation(!comparing && rotateBeforeCompare);
+});
 
 function ready() {
   status.hidden = true;
   shell.hidden = false;
   shell.querySelector('[data-control=reset]').onclick = () => reset.click();
-  if ((source.rotate.getAttribute('aria-pressed') === 'true') !== compact) source.rotate.click();
+  setRotation(!comparing && rotateBeforeCompare);
   if (compact && source.labels.getAttribute('aria-pressed') === 'true') source.labels.click();
   for (const [key,target] of Object.entries(source)) {
     const control = shell.querySelector(`[data-control=${key}]`);
@@ -47,8 +64,9 @@ if (stage.dataset.rendered === 'true') ready();
 else document.addEventListener('spora:rendered',ready,{once:true});
 
 function showError() {
-  if (stage.dataset.rendered === 'true' || originalError?.classList.contains('hidden')) return;
+  if (stage.dataset.rendered === 'true' || !originalError || originalError.classList.contains('hidden')) return;
   status.textContent = 'Model 3D tidak dapat dimuat pada perangkat ini.';
+  if (parent !== window) parent.postMessage('spora-preview-unavailable', '*');
 }
 if (originalError) new MutationObserver(showError).observe(originalError,{attributes:true,attributeFilter:['class']});
 showError();
