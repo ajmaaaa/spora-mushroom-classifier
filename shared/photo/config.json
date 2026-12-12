@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "Agaricus xanthodermus",
+    "Amanita muscaria",
+    "Amanita pantherina",
+    "Amanita phalloides",
+    "Auricularia auricula-judae",
+    "Boletus edulis",
+    "Clathrus ruber",
+    "Coprinopsis atramentaria",
+    "Coprinus comatus",
+    "Flammulina velutipes",
+    "Galerina marginata",
+    "Grifola frondosa",
+    "Hericium erinaceus",
+    "Lactarius indigo",
+    "Laetiporus cincinnatus",
+    "Laetiporus sulphureus",
+    "Pleurotus ostreatus",
+    "Tremella fuciformis"
+  ],
+  "threshold": 0.9750000000000005,
+  "margin": 0.05,
+  "experimental": true
+}
