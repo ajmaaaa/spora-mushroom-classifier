@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_guide_title">Foto satu jamur</string>
+    <string name="camera_guide">Pastikan bentuk jamur terlihat jelas. Jika memotret layar, penuhi bingkai dengan gambar dan hindari pantulan.</string>
+    <string name="camera_close">Tutup kamera</string>
+    <string name="camera_snap">Jepret</string>
+    <string name="camera_photo">Foto yang baru diambil</string>
+    <string name="camera_confirm">Apakah Anda ingin mengecek gambar jamur ini?</string>
+    <string name="camera_retake">Foto ulang</string>
+    <string name="camera_review_action">Cek foto</string>
+    <string name="camera_analyzing">Memeriksa foto…</string>
+    <string name="camera_analysis_local">Foto diproses di perangkat.</string>
+    <string name="camera_species_guess">Dugaan: %1$s</string>
+    <string name="camera_guess_caution">Hasil pengenal foto eksperimental. Jangan gunakan untuk menentukan keamanan konsumsi.</string>
+    <string name="camera_unknown">Belum bisa dikenali</string>
+    <string name="camera_unknown_tip">Coba foto yang lebih jelas. Jamur di luar 18 spesies yang dilatih bisa tidak dikenali.</string>
+    <string name="camera_analysis_failed">Foto tidak dapat diperiksa</string>
+    <string name="camera_analysis_retry">Coba foto ulang. Katalog 3D tetap bisa dibuka manual.</string>
+    <string name="camera_open_model">Lihat model 3D</string>
+    <string name="camera_open_catalog">Buka katalog 3D</string>
+    <string name="camera_permission_denied">Izin kamera belum diberikan. Aktifkan izin Kamera untuk Spora di pengaturan Android.</string>
+    <string name="camera_unavailable">Kamera belakang tidak dapat dibuka.</string>
+    <string name="camera_capturing">Mengambil foto…</string>
+    <string name="camera_capture_failed">Foto gagal diambil. Coba jepret lagi.</string>
+</resources>

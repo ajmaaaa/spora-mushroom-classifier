@@ -23,6 +23,8 @@ import java.util.Collections;
 public final class MainActivity extends Activity {
     private static final String HOST = "spora.local";
     private static final String START = "https://" + HOST + "/shared/app/index.html";
+    private static final Uri CAMERA = Uri.parse("https://" + HOST + "/camera");
+    static final String PHOTO_SPECIES = "com.spora.app.PHOTO_SPECIES";
     private WebView web;
 
     private static boolean local(Uri uri) {
@@ -53,6 +55,10 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
+                if (CAMERA.equals(uri)) {
+                    if (request.isForMainFrame() && request.hasGesture()) finish();
+                    return true;
+                }
                 if (local(uri)) return false;
                 if (request.isForMainFrame() && request.hasGesture() && "https".equals(uri.getScheme())) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
@@ -74,7 +80,10 @@ public final class MainActivity extends Activity {
             }
         });
         setContentView(surface);
-        if (state == null || web.restoreState(state) == null) web.loadUrl(START);
+        if (state == null || web.restoreState(state) == null) {
+            String species = getIntent().getStringExtra(PHOTO_SPECIES);
+            web.loadUrl(species == null ? START : Uri.parse(START).buildUpon().appendQueryParameter("species", species).build().toString());
+        }
     }
 
     private static WebResourceResponse error(int status, String reason) {
