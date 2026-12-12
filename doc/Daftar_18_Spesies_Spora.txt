@@ -1,0 +1,22 @@
+18 SPESIES PENGENAL FOTO SPORA v1.3
+
+ 1. Yellow stainer — Agaricus xanthodermus
+ 2. Fly agaric — Amanita muscaria
+ 3. Panther cap — Amanita pantherina
+ 4. Death cap — Amanita phalloides
+ 5. Jamur kuping — Auricularia auricula-judae
+ 6. Porcini — Boletus edulis
+ 7. Jamur sangkar merah — Clathrus ruber
+ 8. Common inkcap — Coprinopsis atramentaria
+ 9. Shaggy inkcap — Coprinus comatus
+10. Velvet foot (bentuk liar) — Flammulina velutipes
+11. Deadly galerina — Galerina marginata
+12. Maitake — Grifola frondosa
+13. Surai singa — Hericium erinaceus
+14. Jamur susu indigo — Lactarius indigo
+15. White-pored chicken of the woods — Laetiporus cincinnatus
+16. Jamur ayam hutan — Laetiporus sulphureus
+17. Jamur tiram — Pleurotus ostreatus
+18. Jamur salju — Tremella fuciformis
+
+Ini daftar spesies yang dipakai untuk melatih pengenal foto eksperimental, bukan seluruh 31 model 3D di galeri.
