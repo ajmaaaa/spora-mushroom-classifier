@@ -1,0 +1,10 @@
+# Jangan commit foto unduhan, manifest lokal, atau model mentah besar ke Git
+images/
+artifacts/
+*.jpg
+*.jpeg
+*.png
+*.onnx
+sample_candidates.json
+manifest.json
+source_inventory.json
