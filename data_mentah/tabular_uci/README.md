@@ -1,6 +1,6 @@
 # Data Mentah Tabular — UCI Secondary Mushroom
 
-Dataset ini adalah **data mentah utama studi kasus** untuk eksperimen klasifikasi biner jamur (**Random Forest + BPNN**) di [`../../ml/train.py`](../../ml/train.py). Karena ukurannya kecil (~2,8 MB), file mentahnya dilampirkan langsung di folder ini.
+Dataset ini adalah **data mentah utama studi kasus** untuk eksperimen klasifikasi biner jamur (**Random Forest + BPNN**) pada notebook [`../../03_eda_preprocessing/01_eda_dan_preprocessing.ipynb`](../../03_eda_preprocessing/01_eda_dan_preprocessing.ipynb), [`../../04_modeling_tuning/02_pemodelan_dan_tuning.ipynb`](../../04_modeling_tuning/02_pemodelan_dan_tuning.ipynb), dan [`../../05_evaluasi_analisis/03_evaluasi_dan_error_analysis.ipynb`](../../05_evaluasi_analisis/03_evaluasi_dan_error_analysis.ipynb). Karena ukurannya kecil (~2,8 MB), file mentahnya dilampirkan langsung di folder ini.
 
 ## Daftar Berkas
 
@@ -11,7 +11,7 @@ Dataset ini adalah **data mentah utama studi kasus** untuk eksperimen klasifikas
 | [`secondary_data_meta.txt`](secondary_data_meta.txt) | ~3,1 KB | Deskripsi kolom dan kode nilai pada `secondary_data.csv` |
 | [`primary_data_meta.txt`](primary_data_meta.txt) | ~3,5 KB | Deskripsi kolom pada `primary_data.csv` |
 
-> Arsip ZIP aslinya juga tersedia di [`../../data/secondary_mushroom.zip`](../../data/secondary_mushroom.zip) (462 KB, dibaca langsung oleh `ml/train.py`).
+> Arsip ZIP aslinya juga tersedia di [`../../data/secondary_mushroom.zip`](../../data/secondary_mushroom.zip) (462 KB, dibaca langsung oleh seluruh notebook pipeline ML).
 
 ## Sumber & Tautan Unduh Resmi
 
