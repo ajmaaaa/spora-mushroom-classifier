@@ -1,4 +1,5 @@
 import { action, icon } from './icons.js';
+import { mountUciDrawer } from './classifier.js';
 
 const main = document.querySelector('#main');
 const android = location.origin === 'https://spora.local';
@@ -51,6 +52,7 @@ async function load(file) {
 
 try {
   const [catalog, consumption] = await Promise.all(['catalog.json','consumption.json'].map(load));
+  const uciDrawer = mountUciDrawer(load);
   const selectedTags = new Set();
   let choice = android ? new URLSearchParams(location.search).get('species') ?? '' : catalog.pairs[0].left.scientific;
   let filterOpen = android && !choice;
@@ -81,7 +83,8 @@ try {
      const group = (label, entries) => entries.length ? `<optgroup label="${label}">${entries.map(option).join('')}</optgroup>` : '';
      const options = group('Memiliki pembanding', pairs.flatMap(p => [p.left, p.right])) + group('Model tunggal', singles);
      const menu = `<details class="gallery-menu"${filterOpen ? ' open' : ''}><summary class="model-action icon-action" aria-label="Katalog" title="Katalog">${icon('gallery')}</summary><div class="gallery-menu-body">${options ? `<label for="species">Pilih spesies secara manual</label><select id="species"><option value="" disabled${item ? '' : ' selected'}>Pilih jamur</option>${options}</select>` : ''}<p>Saring menurut ciri</p><div class="tags">${catalog.tags.map(tag => `<label><input type="checkbox" value="${escape(tag)}"${selectedTags.has(tag) ? ' checked' : ''}>${escape(tag)}</label>`).join('')}</div></div></details>`;
-     const tools = `<div class="gallery-tools">${menu}${cameraLink}</div>`;
+     const uciButton = `<button type="button" class="model-action" id="open-uci" aria-label="Klasifikasi Ciri UCI" title="Klasifikasi Ciri UCI">${action('classify', 'Ciri UCI')}</button>`;
+     const tools = `<div class="gallery-tools">${menu}${uciButton}${cameraLink}</div>`;
      panes.classList.toggle('two', comparing);
      if (!item) {
        const message = options ? 'Pilih spesies dari katalog untuk menampilkan model 3D.' : 'Tidak ada model dengan semua ciri yang dipilih.';
@@ -124,6 +127,8 @@ try {
        }
      }
      activeItem = item;
+     const openUci = header.querySelector('#open-uci');
+     if (openUci) openUci.onclick = () => uciDrawer.open('form');
      const filter = header.querySelector('.gallery-menu');
      if (!filter) return;
      filter.ontoggle = () => { filterOpen = filter.open; };
