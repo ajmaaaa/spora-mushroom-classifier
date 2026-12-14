@@ -1,0 +1,311 @@
+{
+  "selected_model": "BPNN Tuned (32, tanh, α=0.5)",
+  "test_comparison": [
+    {
+      "Model": "Dummy (Selalu p)",
+      "Train_Macro_F1": 0.3576,
+      "CV_Macro_F1": 0.3576,
+      "Test_Macro_F1": 0.3497,
+      "Gap_Train_Test": 0.0079,
+      "Test_Accuracy": 0.5379,
+      "Test_Precision_p": 0.5379,
+      "Test_Recall_p": 1.0,
+      "Test_F1_p": 0.6995,
+      "Test_ROC_AUC": 0.5,
+      "FN_(p_salah_e)": 0
+    },
+    {
+      "Model": "Legacy BPNN 1 (7 Fitur Lama)",
+      "Train_Macro_F1": 0.8749,
+      "CV_Macro_F1": null,
+      "Test_Macro_F1": 0.5433,
+      "Gap_Train_Test": 0.3316,
+      "Test_Accuracy": 0.5561,
+      "Test_Precision_p": 0.5746,
+      "Test_Recall_p": 0.6726,
+      "Test_F1_p": 0.6198,
+      "Test_ROC_AUC": 0.5115,
+      "FN_(p_salah_e)": 1614
+    },
+    {
+      "Model": "Logistic Regression (Tuned)",
+      "Train_Macro_F1": 0.8135,
+      "CV_Macro_F1": 0.5886,
+      "Test_Macro_F1": 0.6626,
+      "Gap_Train_Test": 0.1509,
+      "Test_Accuracy": 0.6715,
+      "Test_Precision_p": 0.6676,
+      "Test_Recall_p": 0.7753,
+      "Test_F1_p": 0.7174,
+      "Test_ROC_AUC": 0.7187,
+      "FN_(p_salah_e)": 1108
+    },
+    {
+      "Model": "Random Forest (Tuned)",
+      "Train_Macro_F1": 0.9787,
+      "CV_Macro_F1": 0.6563,
+      "Test_Macro_F1": 0.7068,
+      "Gap_Train_Test": 0.2719,
+      "Test_Accuracy": 0.7083,
+      "Test_Precision_p": 0.7307,
+      "Test_Recall_p": 0.7247,
+      "Test_F1_p": 0.7277,
+      "Test_ROC_AUC": 0.7674,
+      "FN_(p_salah_e)": 1357
+    },
+    {
+      "Model": "MLP / BPNN (Tuned — Utama)",
+      "Train_Macro_F1": 0.999,
+      "CV_Macro_F1": 0.6062,
+      "Test_Macro_F1": 0.5562,
+      "Gap_Train_Test": 0.4428,
+      "Test_Accuracy": 0.5605,
+      "Test_Precision_p": 0.5876,
+      "Test_Recall_p": 0.6134,
+      "Test_F1_p": 0.6002,
+      "Test_ROC_AUC": 0.6427,
+      "FN_(p_salah_e)": 1906
+    }
+  ],
+  "classification_report_main": {
+    "e (Edible)": {
+      "precision": 0.5258706467661691,
+      "recall": 0.4990557129367328,
+      "f1-score": 0.5121124031007752,
+      "support": 4236.0
+    },
+    "p (Poisonous/Unknown)": {
+      "precision": 0.5876408861251458,
+      "recall": 0.6133874239350913,
+      "f1-score": 0.6002381897578404,
+      "support": 4930.0
+    },
+    "accuracy": 0.5605498581715034,
+    "macro avg": {
+      "precision": 0.5567557664456575,
+      "recall": 0.556221568435912,
+      "f1-score": 0.5561752964293079,
+      "support": 9166.0
+    },
+    "weighted avg": {
+      "precision": 0.559094220848621,
+      "recall": 0.5605498581715034,
+      "f1-score": 0.5595115006590702,
+      "support": 9166.0
+    }
+  },
+  "threshold_analysis": [
+    {
+      "Threshold": 0.2,
+      "Accuracy": 0.5628,
+      "Macro_F1": 0.5387,
+      "Precision_p": 0.5729,
+      "Recall_p": 0.7357,
+      "FN_p_salah_e": 1303,
+      "FP_e_salah_p": 2704
+    },
+    {
+      "Threshold": 0.25,
+      "Accuracy": 0.5643,
+      "Macro_F1": 0.5459,
+      "Precision_p": 0.577,
+      "Recall_p": 0.7116,
+      "FN_p_salah_e": 1422,
+      "FP_e_salah_p": 2572
+    },
+    {
+      "Threshold": 0.3,
+      "Accuracy": 0.5654,
+      "Macro_F1": 0.5509,
+      "Precision_p": 0.5804,
+      "Recall_p": 0.6923,
+      "FN_p_salah_e": 1517,
+      "FP_e_salah_p": 2467
+    },
+    {
+      "Threshold": 0.35,
+      "Accuracy": 0.5613,
+      "Macro_F1": 0.5499,
+      "Precision_p": 0.5798,
+      "Recall_p": 0.67,
+      "FN_p_salah_e": 1627,
+      "FP_e_salah_p": 2394
+    },
+    {
+      "Threshold": 0.4,
+      "Accuracy": 0.5571,
+      "Macro_F1": 0.5482,
+      "Precision_p": 0.5788,
+      "Recall_p": 0.6483,
+      "FN_p_salah_e": 1734,
+      "FP_e_salah_p": 2326
+    },
+    {
+      "Threshold": 0.45,
+      "Accuracy": 0.5578,
+      "Macro_F1": 0.5513,
+      "Precision_p": 0.5821,
+      "Recall_p": 0.6308,
+      "FN_p_salah_e": 1820,
+      "FP_e_salah_p": 2233
+    },
+    {
+      "Threshold": 0.5,
+      "Accuracy": 0.5605,
+      "Macro_F1": 0.5562,
+      "Precision_p": 0.5876,
+      "Recall_p": 0.6134,
+      "FN_p_salah_e": 1906,
+      "FP_e_salah_p": 2122
+    },
+    {
+      "Threshold": 0.55,
+      "Accuracy": 0.5659,
+      "Macro_F1": 0.563,
+      "Precision_p": 0.5955,
+      "Recall_p": 0.6012,
+      "FN_p_salah_e": 1966,
+      "FP_e_salah_p": 2013
+    },
+    {
+      "Threshold": 0.6,
+      "Accuracy": 0.5734,
+      "Macro_F1": 0.5717,
+      "Precision_p": 0.606,
+      "Recall_p": 0.5915,
+      "FN_p_salah_e": 2014,
+      "FP_e_salah_p": 1896
+    },
+    {
+      "Threshold": 0.65,
+      "Accuracy": 0.5838,
+      "Macro_F1": 0.5831,
+      "Precision_p": 0.6213,
+      "Recall_p": 0.5791,
+      "FN_p_salah_e": 2075,
+      "FP_e_salah_p": 1740
+    },
+    {
+      "Threshold": 0.7,
+      "Accuracy": 0.5882,
+      "Macro_F1": 0.5881,
+      "Precision_p": 0.6321,
+      "Recall_p": 0.5606,
+      "FN_p_salah_e": 2166,
+      "FP_e_salah_p": 1609
+    },
+    {
+      "Threshold": 0.75,
+      "Accuracy": 0.5942,
+      "Macro_F1": 0.5941,
+      "Precision_p": 0.6458,
+      "Recall_p": 0.5436,
+      "FN_p_salah_e": 2250,
+      "FP_e_salah_p": 1470
+    }
+  ],
+  "species_error_top5_hardest": [
+    {
+      "Species_ID": 11,
+      "Spesies": "Saffron Parasol",
+      "Famili": "Tricholoma Family",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 353,
+      "Akurasi_Spesies": 0.0,
+      "Rata2_Prob_p": 0.0163
+    },
+    {
+      "Species_ID": 54,
+      "Spesies": "Yellow Wax cap",
+      "Famili": "Wax Gill Family",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 353,
+      "Akurasi_Spesies": 0.0,
+      "Rata2_Prob_p": 0.1183
+    },
+    {
+      "Species_ID": 144,
+      "Spesies": "Bitter Bolete",
+      "Famili": "Bolete Family",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 352,
+      "Akurasi_Spesies": 0.0028,
+      "Rata2_Prob_p": 0.0603
+    },
+    {
+      "Species_ID": 154,
+      "Spesies": "Chanterelle",
+      "Famili": "Chanterelle Family",
+      "Kelas_Aktual": "e",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 351,
+      "Akurasi_Spesies": 0.0057,
+      "Rata2_Prob_p": 0.8604
+    },
+    {
+      "Species_ID": 47,
+      "Spesies": "Yellow-brown Tricholoma",
+      "Famili": "Tricholoma Family",
+      "Kelas_Aktual": "e",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 348,
+      "Akurasi_Spesies": 0.0142,
+      "Rata2_Prob_p": 0.9203
+    }
+  ],
+  "species_error_top5_easiest": [
+    {
+      "Species_ID": 98,
+      "Spesies": "Brown Bell Cap",
+      "Famili": "Bolbitius Family",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 0,
+      "Akurasi_Spesies": 1.0,
+      "Rata2_Prob_p": 0.9762
+    },
+    {
+      "Species_ID": 107,
+      "Spesies": "Magic Mushroom",
+      "Famili": "Stropharia Family",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 0,
+      "Akurasi_Spesies": 1.0,
+      "Rata2_Prob_p": 0.9967
+    },
+    {
+      "Species_ID": 149,
+      "Spesies": "Slippery Jack",
+      "Famili": "Bolete Family",
+      "Kelas_Aktual": "e",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 0,
+      "Akurasi_Spesies": 1.0,
+      "Rata2_Prob_p": 0.1412
+    },
+    {
+      "Species_ID": 162,
+      "Spesies": "Ear-pick Fungus",
+      "Famili": "Ear-Pick Family",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 353,
+      "Salah_Prediksi": 0,
+      "Akurasi_Spesies": 1.0,
+      "Rata2_Prob_p": 0.9996
+    },
+    {
+      "Species_ID": 163,
+      "Spesies": "Hairy Stereum",
+      "Famili": "Bracket Fungi",
+      "Kelas_Aktual": "p",
+      "Jumlah_Baris": 341,
+      "Salah_Prediksi": 0,
+      "Akurasi_Spesies": 1.0,
+      "Rata2_Prob_p": 1.0
+    }
+  ]
+}
