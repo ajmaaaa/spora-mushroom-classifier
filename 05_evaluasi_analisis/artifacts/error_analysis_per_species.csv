@@ -1,0 +1,27 @@
+Species_ID,Spesies,Famili,Kelas_Aktual,Jumlah_Baris,Salah_Prediksi,Akurasi_Spesies,Rata2_Prob_p
+11,Saffron Parasol,Tricholoma Family,p,353,353,0.0,0.0163
+54,Yellow Wax cap,Wax Gill Family,p,353,353,0.0,0.1183
+144,Bitter Bolete,Bolete Family,p,353,352,0.0028,0.0603
+154,Chanterelle,Chanterelle Family,e,353,351,0.0057,0.8604
+47,Yellow-brown Tricholoma,Tricholoma Family,e,353,348,0.0142,0.9203
+19,Aniseed Funnel Cap,Tricholoma Family,e,353,334,0.0538,0.9169
+124,Shaggy Ink Cap,Ink Cap Family,e,353,321,0.0907,0.7889
+156,Horn of Plenty,Chanterelle Family,e,353,321,0.0907,0.7664
+17,Club-footed Funnel Cap,Tricholoma Family,p,353,292,0.1728,0.2763
+138,Bay Bolete,Bolete Family,e,353,281,0.204,0.5909
+6,Destroying Angel,Amanita Family,p,353,196,0.4448,0.6231
+56,Blackening Wax Cap,Wax Gill Family,p,353,183,0.4816,0.4994
+48,Sulphur Tricholoma,Tricholoma Family,p,353,171,0.5156,0.5028
+7,Tawny Grisette,Amanita Family,e,353,126,0.6431,0.4409
+139,Red-cracked Bolete,Bolete Family,e,353,34,0.9037,0.1709
+61,Common Yellow Russula,Russula Family,e,353,6,0.983,0.0803
+0,Fly Agaric,Amanita Family,p,353,3,0.9915,0.9222
+87,Spruce Milk Cap,Russula Family,p,353,3,0.9915,0.8466
+42,Honey Fungus,Tricholoma Family,e,353,0,1.0,0.0935
+70,Blackish Purple Russula,Russula Family,e,353,0,1.0,0.0066
+81,Rufous Milk Cap,Russula Family,p,353,0,1.0,0.9484
+98,Brown Bell Cap,Bolbitius Family,p,353,0,1.0,0.9762
+107,Magic Mushroom,Stropharia Family,p,353,0,1.0,0.9967
+149,Slippery Jack,Bolete Family,e,353,0,1.0,0.1412
+162,Ear-pick Fungus,Ear-Pick Family,p,353,0,1.0,0.9996
+163,Hairy Stereum,Bracket Fungi,p,341,0,1.0,1.0
