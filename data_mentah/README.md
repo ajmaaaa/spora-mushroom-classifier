@@ -7,9 +7,10 @@ Folder ini memisahkan **dua dataset mentah** yang dipakai dalam proyek **Spora**
 | [`tabular_uci/`](tabular_uci/) | **UCI Secondary Mushroom** (`primary_data.csv` & `secondary_data.csv`) | Model utama studi kasus (**Random Forest + BPNN**, Streamlit & Laporan BAB I–V) | ~2,8 MB | **Dilampirkan langsung** di repo ini |
 | [`foto_inaturalist/`](foto_inaturalist/) | **iNaturalist Open Data** (3.125 foto JPG) + backbone **MobileNetV2 ONNX** | Model tambahan pengenal foto kamera Android (**MobileNetV2 + BPNN 128**) | ~150–300 MB (foto) + ~14 MB (backbone) | **Tidak di-push** karena terlalu besar untuk Git; lihat [`PANDUAN_DOWNLOAD.md`](PANDUAN_DOWNLOAD.md) dan [`foto_inaturalist/README.md`](foto_inaturalist/README.md) |
 
-## Panduan Download
+## Panduan & Ringkasan Fitur
 
-- Lihat **[`PANDUAN_DOWNLOAD.md`](PANDUAN_DOWNLOAD.md)** untuk ringkasan seluruh tautan unduh dan perintah lengkap (Linux/macOS & Windows) untuk kedua dataset mentah.
+- **[`PANDUAN_DOWNLOAD.md`](PANDUAN_DOWNLOAD.md)** — ringkasan seluruh tautan unduh dan perintah lengkap (Linux/macOS & Windows) untuk kedua dataset mentah.
+- **[`fitur.txt`](fitur.txt)** — ringkasan jumlah dan daftar fitur pengelolaan data (tabular UCI: 20 asal → 13 kandidat → 7 terpilih → 43 dimensi input BPNN; foto Android: 1.280 fitur embedding MobileNetV2).
 
 ## Catatan
 
