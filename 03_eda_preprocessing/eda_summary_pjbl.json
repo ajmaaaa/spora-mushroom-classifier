@@ -1,0 +1,372 @@
+{
+  "dataset": "UCI Secondary Mushroom (DOI: 10.24432/C5FP5Q)",
+  "random_state": 42,
+  "raw_rows": 61069,
+  "raw_features": 20,
+  "species_count": 173,
+  "family_count": 23,
+  "class_distribution_rows": {
+    "e": 27181,
+    "p": 33888
+  },
+  "class_distribution_species": {
+    "e": 77,
+    "p": 96
+  },
+  "no_stem_rows": 1059,
+  "no_stem_species": [
+    "Soft Slipper Toadstool",
+    "Hairy Stereum",
+    "Silver Leaf Fungus"
+  ],
+  "missing_summary": [
+    {
+      "Fitur": "veil-type",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 57892,
+      "Persentase Kosong (%)": 94.8,
+      "Nilai Unik (Non-Kosong)": 1
+    },
+    {
+      "Fitur": "spore-print-color",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 54715,
+      "Persentase Kosong (%)": 89.6,
+      "Nilai Unik (Non-Kosong)": 7
+    },
+    {
+      "Fitur": "veil-color",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 53656,
+      "Persentase Kosong (%)": 87.86,
+      "Nilai Unik (Non-Kosong)": 6
+    },
+    {
+      "Fitur": "stem-root",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 51538,
+      "Persentase Kosong (%)": 84.39,
+      "Nilai Unik (Non-Kosong)": 5
+    },
+    {
+      "Fitur": "stem-surface",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 38124,
+      "Persentase Kosong (%)": 62.43,
+      "Nilai Unik (Non-Kosong)": 8
+    },
+    {
+      "Fitur": "gill-spacing",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 25063,
+      "Persentase Kosong (%)": 41.04,
+      "Nilai Unik (Non-Kosong)": 3
+    },
+    {
+      "Fitur": "cap-surface",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 14120,
+      "Persentase Kosong (%)": 23.12,
+      "Nilai Unik (Non-Kosong)": 11
+    },
+    {
+      "Fitur": "gill-attachment",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 9884,
+      "Persentase Kosong (%)": 16.18,
+      "Nilai Unik (Non-Kosong)": 7
+    },
+    {
+      "Fitur": "ring-type",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 2471,
+      "Persentase Kosong (%)": 4.05,
+      "Nilai Unik (Non-Kosong)": 8
+    },
+    {
+      "Fitur": "cap-color",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 12
+    },
+    {
+      "Fitur": "cap-diameter",
+      "Tipe": "Numerik",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 2571
+    },
+    {
+      "Fitur": "cap-shape",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 7
+    },
+    {
+      "Fitur": "stem-height",
+      "Tipe": "Numerik",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 2226
+    },
+    {
+      "Fitur": "stem-width",
+      "Tipe": "Numerik",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 4630
+    },
+    {
+      "Fitur": "does-bruise-or-bleed",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 2
+    },
+    {
+      "Fitur": "gill-color",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 12
+    },
+    {
+      "Fitur": "has-ring",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 2
+    },
+    {
+      "Fitur": "stem-color",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 13
+    },
+    {
+      "Fitur": "habitat",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 8
+    },
+    {
+      "Fitur": "season",
+      "Tipe": "Kategorikal",
+      "Jumlah Kosong": 0,
+      "Persentase Kosong (%)": 0.0,
+      "Nilai Unik (Non-Kosong)": 4
+    }
+  ],
+  "numeric_summary": [
+    {
+      "Fitur": "cap-diameter",
+      "Min": 0.38,
+      "Q1": 3.48,
+      "Median": 5.86,
+      "Mean": 6.73,
+      "Q3": 8.54,
+      "Max": 62.34,
+      "Std Dev": 5.26,
+      "Skewness": 3.82,
+      "Outlier IQR": 2400,
+      "Outlier (%)": 3.93,
+      "Nilai = 0": 0
+    },
+    {
+      "Fitur": "stem-height",
+      "Min": 0.0,
+      "Q1": 4.64,
+      "Median": 5.95,
+      "Mean": 6.58,
+      "Q3": 7.74,
+      "Max": 33.92,
+      "Std Dev": 3.37,
+      "Skewness": 2.02,
+      "Outlier IQR": 3169,
+      "Outlier (%)": 5.19,
+      "Nilai = 0": 1059
+    },
+    {
+      "Fitur": "stem-width",
+      "Min": 0.0,
+      "Q1": 5.21,
+      "Median": 10.19,
+      "Mean": 12.15,
+      "Q3": 16.57,
+      "Max": 103.91,
+      "Std Dev": 10.04,
+      "Skewness": 2.16,
+      "Outlier IQR": 1967,
+      "Outlier (%)": 3.22,
+      "Nilai = 0": 1059
+    }
+  ],
+  "cramers_v_summary": [
+    {
+      "Fitur": "stem-color",
+      "Cramers_V": 0.2728,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "stem-surface",
+      "Cramers_V": 0.2571,
+      "Missing (%)": 62.4
+    },
+    {
+      "Fitur": "cap-color",
+      "Cramers_V": 0.2404,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "stem-root",
+      "Cramers_V": 0.2294,
+      "Missing (%)": 84.4
+    },
+    {
+      "Fitur": "cap-surface",
+      "Cramers_V": 0.2281,
+      "Missing (%)": 23.1
+    },
+    {
+      "Fitur": "gill-attachment",
+      "Cramers_V": 0.2248,
+      "Missing (%)": 16.2
+    },
+    {
+      "Fitur": "ring-type",
+      "Cramers_V": 0.2044,
+      "Missing (%)": 4.0
+    },
+    {
+      "Fitur": "spore-print-color",
+      "Cramers_V": 0.2041,
+      "Missing (%)": 89.6
+    },
+    {
+      "Fitur": "cap-shape",
+      "Cramers_V": 0.192,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "gill-color",
+      "Cramers_V": 0.1913,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "habitat",
+      "Cramers_V": 0.1764,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "veil-color",
+      "Cramers_V": 0.1726,
+      "Missing (%)": 87.9
+    },
+    {
+      "Fitur": "season",
+      "Cramers_V": 0.1169,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "gill-spacing",
+      "Cramers_V": 0.1142,
+      "Missing (%)": 41.0
+    },
+    {
+      "Fitur": "has-ring",
+      "Cramers_V": 0.0574,
+      "Missing (%)": 0.0
+    },
+    {
+      "Fitur": "veil-type",
+      "Cramers_V": 0.0524,
+      "Missing (%)": 94.8
+    },
+    {
+      "Fitur": "does-bruise-or-bleed",
+      "Cramers_V": 0.0194,
+      "Missing (%)": 0.0
+    }
+  ],
+  "scenarios": {
+    "A_7_lama": [
+      "cap-diameter",
+      "stem-height",
+      "ring-type",
+      "stem-color",
+      "has-ring",
+      "stem-root",
+      "cap-color"
+    ],
+    "B_13_kandidat": [
+      "cap-diameter",
+      "cap-shape",
+      "cap-surface",
+      "cap-color",
+      "gill-attachment",
+      "gill-spacing",
+      "gill-color",
+      "stem-height",
+      "stem-width",
+      "stem-root",
+      "stem-color",
+      "has-ring",
+      "ring-type"
+    ],
+    "C_15_missing_lt_50": [
+      "cap-diameter",
+      "cap-shape",
+      "cap-surface",
+      "cap-color",
+      "does-bruise-or-bleed",
+      "gill-attachment",
+      "gill-spacing",
+      "gill-color",
+      "stem-height",
+      "stem-width",
+      "stem-color",
+      "has-ring",
+      "ring-type",
+      "habitat",
+      "season"
+    ]
+  },
+  "deduplication_audit": [
+    {
+      "Himpunan Fitur": "Seluruh 20 Fitur Asal",
+      "Jumlah Fitur": 20,
+      "Baris Mentah": 61069,
+      "Duplikat": 146,
+      "Konflik Label": 0,
+      "Baris Bersih": 60923
+    },
+    {
+      "Himpunan Fitur": "Skenario A (7 Fitur Lama)",
+      "Jumlah Fitur": 7,
+      "Baris Mentah": 61069,
+      "Duplikat": 652,
+      "Konflik Label": 58,
+      "Baris Bersih": 60388
+    },
+    {
+      "Himpunan Fitur": "Skenario B (13 Fitur Kandidat)",
+      "Jumlah Fitur": 13,
+      "Baris Mentah": 61069,
+      "Duplikat": 336,
+      "Konflik Label": 0,
+      "Baris Bersih": 60733
+    },
+    {
+      "Himpunan Fitur": "Skenario C (15 Fitur Missing < 50%)",
+      "Jumlah Fitur": 15,
+      "Baris Mentah": 61069,
+      "Duplikat": 146,
+      "Konflik Label": 0,
+      "Baris Bersih": 60923
+    }
+  ]
+}
