@@ -9,7 +9,8 @@ const glyphs = {
   controls: '<path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1"/><path d="M13 4h4v4h-4zM7 10h4v4H7zm8 6h4v4h-4z"/>',
   rotate: '<path d="M19 10a7.5 7.5 0 1 0-.8 6M19 5v5h-5"/>',
   labels: '<path d="M4 6h10l6 6-6 6H4zM8 9v6m-2-2h4"/>',
-  reset: '<path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4m5-4h6m-3-3v6"/>'
+  reset: '<path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4m5-4h6m-3-3v6"/>',
+  classify: '<path d="M9 3h6v5l4 8a3 3 0 0 1-2.7 4.3H7.7A3 3 0 0 1 5 16l4-8V3Z"/><path d="M8 3h8M7 15h10"/>'
 };
 
 export const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[name]}</svg>`;
