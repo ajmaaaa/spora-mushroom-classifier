@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+e (Edible),0.5259,0.4991,0.5121,4236.0
+p (Poisonous/Unknown),0.5876,0.6134,0.6002,4930.0
+accuracy,0.5605,0.5605,0.5605,0.5605
+macro avg,0.5568,0.5562,0.5562,9166.0
+weighted avg,0.5591,0.5605,0.5595,9166.0
