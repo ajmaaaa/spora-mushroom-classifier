@@ -36,8 +36,6 @@ Jalankan ketiga notebook berikut dari awal sampai akhir (*Restart & Run All*):
 2. `04_modeling_tuning/02_pemodelan_dan_tuning.ipynb`
 3. `05_evaluasi_analisis/03_evaluasi_dan_error_analysis.ipynb` (otomatis memperbarui `shared/model.json` & `shared/metrics.json`)
 
-*(Skrip pelatihan versi awal tetap tersedia di `ml/train.py` untuk referensi historis.)*
-
 ### 3. Plan A — Aplikasi Android (APK) & Pratinjau Tanpa HP
 
 - **Pratinjau cepat antarmuka Android di browser (termasuk tombol Ciri UCI & Galeri 3D):**
