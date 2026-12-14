@@ -1,3 +1,15 @@
+# Dependensi lengkap Proyek Spora — PjBL Machine Learning
+# Mencakup Notebook EDA, Pemodelan, Hyperparameter Tuning, Evaluasi, dan Demo Streamlit (Plan B)
+numpy>=2.0,<3
+pandas>=2.2,<4
+scikit-learn>=1.6,<2
+scipy>=1.14,<2
+matplotlib>=3.9,<4
+seaborn>=0.13,<1
+threadpoolctl>=3,<4
+joblib>=1.4,<2
 streamlit>=1.68,<2
 altair>=6,<7
-pandas>=2.2,<4
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8
